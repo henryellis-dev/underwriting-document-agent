@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+# applicant documents and generated case files are never committed
+data/
+evals/cases*.json
+evals/runs/
+.env
+*.pem
+logs/
+*.log
