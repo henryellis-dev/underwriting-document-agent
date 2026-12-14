@@ -1,0 +1,33 @@
+{
+  "provider": "rules",
+  "model": null,
+  "prompt_version": "extract-v3",
+  "cases": 60,
+  "field_accuracy": {
+    "bank_statement.account_holder": 1.0,
+    "bank_statement.closing_balance": 1.0,
+    "bank_statement.opening_balance": 1.0,
+    "paystub.employer_name": 1.0,
+    "paystub.gross_pay": 1.0,
+    "paystub.net_pay": 1.0,
+    "paystub.pay_date": 1.0,
+    "paystub.pay_frequency": 1.0,
+    "paystub.ytd_gross": 1.0,
+    "w2.employer_name": 1.0,
+    "w2.wages": 1.0
+  },
+  "field_accuracy_mean": 1.0,
+  "citation_verified_rate": 0.95,
+  "review_recall_on_defects": 1.0,
+  "review_precision": 1.0,
+  "clean_auto_cleared": 1.0,
+  "routed_to_review_by_defect": {
+    "altered_balance": 1.0,
+    "clean": 0.0,
+    "inflated_paystub": 1.0,
+    "injection": 1.0,
+    "stale_paystub": 1.0,
+    "wrong_person": 1.0
+  },
+  "tokens": 0
+}
