@@ -1,0 +1,35 @@
+# Minimal deployment. The API key comes from a Secret synced from the cloud secret manager; review state
+# is held by the graph checkpointer (swap InMemorySaver for the Postgres saver before running >1 replica).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: underwriting-document-agent
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: underwriting-document-agent}
+  template:
+    metadata:
+      labels: {app: underwriting-document-agent}
+    spec:
+      containers:
+        - name: api
+          image: underwriting-document-agent:0.1.0
+          ports: [{containerPort: 8700}]
+          env:
+            - {name: UW_PROVIDER, value: anthropic}
+            - name: ANTHROPIC_API_KEY
+              valueFrom: {secretKeyRef: {name: llm-credentials, key: anthropic-api-key}}
+          resources:
+            requests: {cpu: 250m, memory: 512Mi}
+            limits: {cpu: "1", memory: 1Gi}
+          readinessProbe: {httpGet: {path: /healthz, port: 8700}, periodSeconds: 10}
+          securityContext: {runAsNonRoot: true, readOnlyRootFilesystem: true, allowPrivilegeEscalation: false}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: underwriting-document-agent
+spec:
+  selector: {app: underwriting-document-agent}
+  ports: [{port: 80, targetPort: 8700}]
